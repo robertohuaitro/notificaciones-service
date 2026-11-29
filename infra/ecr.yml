@@ -1,0 +1,18 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: Repositorio de imagenes de notificaciones-service en ECR
+
+Resources:
+  Repositorio:
+    Type: AWS::ECR::Repository
+    Properties:
+      RepositoryName: notificaciones-service
+      ImageTagMutability: MUTABLE
+      EmptyOnDelete: true
+      ImageScanningConfiguration:
+        ScanOnPush: true
+      LifecyclePolicy:
+        LifecyclePolicyText: '{"rules":[{"rulePriority":1,"description":"Conserva las ultimas 10 imagenes","selection":{"tagStatus":"any","countType":"imageCountMoreThan","countNumber":10},"action":{"type":"expire"}}]}'
+
+Outputs:
+  RepositorioUri:
+    Value: !GetAtt Repositorio.RepositoryUri
